@@ -60,15 +60,15 @@
         const input = document.getElementById("photoInput");
         const gallery = document.getElementById("gallery");
 
-        input.addEventListener("change", function() {
-            gallery.innerHTML = "";
+      const photos = [
+    "IMG-20260116-WA0034.jpg"
+];
 
-            Array.from(input.files).forEach(file => {
-                const image = document.createElement("img");
-                image.src = URL.createObjectURL(file);
-                gallery.appendChild(image);
-            });
-        });
+photos.forEach(file => {
+    const image = document.createElement("img");
+    image.src = file;
+    gallery.appendChild(image);
+});
     </script>
 
 </body>
