@@ -1,1 +1,76 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My QR Photo Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #5b45b5;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .upload {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        input {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📸 My Photo Gallery</h1>
+    <p>Welcome to my QR Photo Sharing Project!</p>
+
+    <div class="upload">
+        <h3>Select Your Photos</h3>
+        <input type="file" id="photoInput"
+        accept="image/*" multiple>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <script>
+        const input = document.getElementById("photoInput");
+        const gallery = document.getElementById("gallery");
+
+        input.addEventListener("change", function() {
+            gallery.innerHTML = "";
+
+            Array.from(input.files).forEach(file => {
+                const image = document.createElement("img");
+                image.src = URL.createObjectURL(file);
+                gallery.appendChild(image);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
